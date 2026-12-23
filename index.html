@@ -27,7 +27,7 @@ h1 svg{width:.62em;height:.55em;display:inline-block;margin-left:.15em;vertical-
 .nav h2{font-size:clamp(20px,3vw,26px);line-height:1.35;color:var(--rose)}.nav p{font-size:15px}
 .ar{width:52px;height:52px;border:2px solid var(--line);border-radius:14px;background:linear-gradient(#fdf6fa,#ead9ea);box-shadow:3px 3px 0 #a58bb555;display:grid;place-items:center}.ar svg{width:20px;fill:#a8658a;shape-rendering:crispEdges}
 .ar:active:not(:disabled){transform:translate(3px,3px);box-shadow:none}.ar:disabled{opacity:.35;cursor:default}
-#pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px}#pages::-webkit-scrollbar{display:none}
+.g{display:block;height:10px}.l{display:block;text-wrap:balance}#pages{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px}#pages::-webkit-scrollbar{display:none}
 section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:20px clamp(14px,3.5vw,34px) 14px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px clamp(18px,3vw,36px);align-items:center}
 .it{text-align:center}.fl{position:relative;width:192px;margin:0 auto 16px;padding-bottom:14px}.fl::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:12px;background:#6b547838;clip-path:polygon(12% 0,88% 0,88% 33%,100% 33%,100% 67%,88% 67%,88% 100%,12% 100%,12% 67%,0 67%,0 33%,12% 33%);animation:sh 1.6s steps(6) infinite alternate}.fl img{image-rendering:pixelated;animation:bob 1.6s steps(6) infinite alternate}
 @keyframes bob{to{transform:translateY(-9px)}}@keyframes sh{to{transform:scaleX(.82);opacity:.7}}.it h3{font-size:22px;line-height:1.45;color:var(--rose);margin-bottom:6px}
@@ -39,7 +39,7 @@ th{font-weight:400;font-size:14px;color:#836d92}td{padding:0;height:34px;line-he
 #dots{display:flex;justify-content:center}#dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}#dots svg{width:18px;height:16px;fill:#dccbdc}#dots [aria-current] svg{fill:#b9608b}
 .ft{text-align:center;padding:2px 16px 20px;font-size:15px}
 .pop .it,.pop .cal{animation:pop .2s steps(3)}@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.02)}}
-@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);align-content:space-between}.it{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left}.fl{width:96px;margin:0;padding-bottom:9px}.fl::after{height:7px}.it h3{font-size:19px;margin-bottom:3px}.it p{font-size:15px;line-height:1.6}.nav{padding-inline:12px;grid-template-columns:46px minmax(0,1fr) 46px}.ar{width:46px;height:46px}.win{border-radius:14px}}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr);align-content:space-between}.it{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left}.fl{width:96px;margin:0;padding-bottom:9px}.fl::after{height:7px}.it>div:last-child{display:contents}.it h3{font-size:19px;margin:0}.it p{grid-column:1/-1;text-align:center}.it p{font-size:15px;line-height:1.6}.nav{padding-inline:12px;grid-template-columns:46px minmax(0,1fr) 46px}.ar{width:46px;height:46px}.win{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 8 7"><path d="M1 0h2v1h2V0h2v1h1v2H7v1H6v1H5v1H3V5H2V4H1V3H0V1h1z"/></symbol><symbol id="w" viewBox="0 0 10 10"><path d="M1 5h8"/></symbol><symbol id="q" viewBox="0 0 10 10"><path d="M1 1h8v8H1z"/></symbol><symbol id="x" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9"/></symbol></svg>
@@ -55,7 +55,7 @@ const I=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAD
 const M=[
 {t:'새 출발의 달',p:'럭셔리 이불',d:'가볍고, 따뜻하고, 부드럽고..<br>새해에는 침실부터 새롭게 바꿔봐요.',on:[11,16],w:'1월 11일(월) ~ 16일(토)',h:[1]},
 {t:'여성의 달',p:'뿌리는/먹는 질유산균',d:'아버지가 직접 추천해 준 제품. 엄마, 나, 여동생까지 모두 정착한 템이에요.',h:[6,7,8,9]},
-{t:'피부의 달',p:'저의 꿀피부 템<br>드디어 풉니다..',d:'흔한 제품 X<br>한 개의 브랜드 X<br>피부 라인별로 좋은 브랜드 따로 있음!<br>매주매주 다른 브랜드로 제가 섭외해옴..♡<br>대기 타시오..<br>진짜 이겁니다',h:[1]},
+{t:'피부의 달',p:'저의 꿀피부 비결,<br>드디어 풉니다.',d:'흔하디흔한 제품 X<br>한 브랜드로 통일하는 스킨케어 X<span class="l">스킨케어도 분야별로 잘하는 브랜드가 따로 있거든요.</span><span class="g"></span><span class="l">제가 직접 써보고 정착한 찐템들만,</span><span class="l">매주매주 다른 브랜드로 직접 섭외해 옵니다..♡</span><span class="g"></span><span class="l">어디서나 볼 수 있는 뻔한 라인업은 아닐 거예요.</span><span class="g"></span>프리미들, 대기 타시오.<br>나만 진짜 믿고 따라오세요.',h:[1]},
 {t:'이너의 달',p:'편안한 사각 팬티',d:'편하고 잘 흡수하는 게 최고잖아요..<br>임산부도, 아닌 분도 우리 같이 입어요!',h:[]},
 {t:'로망의 달',p:`모두의 로망 <span style="white-space:nowrap">'ㅇㅇㅇㅇ'<img alt="오!" style="display:inline-block;width:42px;height:auto;margin:-6px 0 -4px 4px;vertical-align:middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABkCAYAAABep7TGAAACj0lEQVR42u3dP2sUQRjH8Yuks9DWwiKlaC2CTZoETZVCD6xFrVIE0gUr20AKKxXfwGmRSkUbG8EXoK/AIqQRm0iEQKx3Fm6Ym5nb3bvPtwuX7M7tL8/z5dk/d6MRAAAAAGCZWBnagh/evH9Rc/vvfn7s9JhcHB413t/K7vbU9VzyPzxsBChA9NqBn17/afTke0+vVnVEzHGTb8+mb+D4Q9b+xw9+zdWRofOigQVOVIFaKASIcg4MnRcj1YldOy6X2o40B2qhECAWZw4MnTd5f735C9e2euW40o6sfW5VBWqhECDqOTCVZXNe105UgVooBIiZWa2+h8B547uvim6+5dhMR3W9HhWohUKAGM4c2Jr7gut5ofMmP9LmvvGtraIOCp037/WUngtVoBYKAUKAAoQAIUAkknwuNDb3Lfr1vVzac2HzeKbOhSpQC4UAMT8Htjiuey6xNn1bjwrUQiFADMiBldnbbzr29qNuHda39ahALRQCxOI4MHRM13Nb39ajArVQCBDFSL4nMfr8X4S+PYvQ9Xpy7xNVgVooBIjhzIHzfn5uaOtRgVooBIj+zoHRuXBvJ20Dd46KvqHYXFfced+309Z38DJr7lOBWigEiOHOgaVJPZfZekbeHAgBQoAcOCPhHDM+GGVdL8zl7cbm1Ncff/lcdH9na83Pwfn3+2/j5yfPV7PmvsOvp43jubt+2XcnaaEQIMyBnXB2cjLVeVdurAV/kTanhs6Lva4CtVAIEDNT/TvTc+8jTSX3emDouJCY80p/Hqg5UAuFADFcB8acmOqoVGelEjouJDy3GVL7+wJVoBYKAWK4Dsx15JsX51X33zfHqUAtFALE8jgw15G59M1xKlALhQABAAAK8x+jq9+72gI9pAAAAABJRU5ErkJggg=="></span>`,d:'*일주일 전에 공개됩니다.',h:[5,13]},
 {t:'여름 준비의 달',p:'프리미엄 쿨러',d:'돈 낭비는 이제 그만! 여름은 이제 이거 하나로!',h:[6]}];
@@ -67,11 +67,11 @@ return `<div class="cal"><p class="when">${x.w||'날짜는 곧 공개!'}</p><tab
 box.innerHTML=M.map((x,i)=>`<section aria-label="${i+1}월"><div class="it"><div class="fl"><img alt="" src="${I[i]}"></div><div><h3>${x.p}</h3><p>${x.d}</p></div></div>${cal(i,x)}</section>`).join('');
 $('dots').innerHTML=M.map((x,i)=>`<button id="d${i+1}" aria-label="${i+1}월"><svg><use href="#h"/></svg></button>`).join('');
 const D=[...$('dots').children];
-const mark=()=>{D.forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('mo').textContent=cur+1+'월';$('th').textContent=M[cur].t;$('prev').disabled=!cur;$('next').disabled=cur===M.length-1};
+const mark=()=>{box.style.height=box.children[cur].offsetHeight+'px';D.forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('mo').textContent=cur+1+'월';$('th').textContent=M[cur].t;$('prev').disabled=!cur;$('next').disabled=cur===M.length-1};
 const go=i=>{cur=Math.max(0,Math.min(M.length-1,i));box.scrollTo({left:cur*box.clientWidth,behavior:'instant'});const e=box.children[cur];e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');mark()};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);D.forEach((b,i)=>b.onclick=()=>go(i));
 box.addEventListener('scroll',()=>{const i=Math.round(box.scrollLeft/box.clientWidth);if(i!==cur){cur=i;mark()}},{passive:true});
 box.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
-let bw=box.clientWidth;const ro=new ResizeObserver(()=>{if(box.clientWidth!==bw){bw=box.clientWidth;box.scrollTo({left:cur*bw,behavior:'instant'})}});ro.observe(box);
+let bw=box.clientWidth;const ro=new ResizeObserver(()=>{box.style.height=box.children[cur].offsetHeight+'px';if(box.clientWidth!==bw){bw=box.clientWidth;box.scrollTo({left:cur*bw,behavior:'instant'})}});ro.observe(box);for(const e of box.children)ro.observe(e);
 mark();
 }</script></body></html>
