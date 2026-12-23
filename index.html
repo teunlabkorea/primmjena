@@ -70,7 +70,7 @@ const D=[...$('dots').children];
 const mark=()=>{box.style.height=box.children[cur].offsetHeight+'px';D.forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('mo').textContent=cur+1+'월';$('th').textContent=M[cur].t;$('prev').disabled=!cur;$('next').disabled=cur===M.length-1};
 const go=i=>{cur=Math.max(0,Math.min(M.length-1,i));box.scrollTo({left:cur*box.clientWidth,behavior:'instant'});const e=box.children[cur];e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');mark()};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);D.forEach((b,i)=>b.onclick=()=>go(i));
-box.addEventListener('scroll',()=>{if(!box.clientWidth)return;const i=Math.max(0,Math.min(M.length-1,Math.round(box.scrollLeft/box.clientWidth)));if(i!==cur){cur=i;mark()}},{passive:true});
+box.addEventListener('scroll',()=>{if(!box.clientWidth||box.clientWidth!==bw)return;const i=Math.max(0,Math.min(M.length-1,Math.round(box.scrollLeft/box.clientWidth)));if(i!==cur){cur=i;mark()}},{passive:true});
 box.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 let bw=box.clientWidth;const ro=new ResizeObserver(()=>{box.style.height=box.children[cur].offsetHeight+'px';if(box.clientWidth!==bw){bw=box.clientWidth;box.scrollTo({left:cur*bw,behavior:'instant'})}});ro.observe(box);for(const e of box.children)ro.observe(e);
 mark();
